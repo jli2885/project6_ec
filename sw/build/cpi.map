@@ -1,0 +1,62 @@
+
+Discarded input sections
+
+ .riscv.attributes
+                0x00000000       0x1a /tmp/ccCjfIpE.o
+ .comment       0x00000000       0x10 /tmp/ccSnhuUW.o
+ .note.GNU-stack
+                0x00000000        0x0 /tmp/ccSnhuUW.o
+ .riscv.attributes
+                0x00000000       0x1c /tmp/ccSnhuUW.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x00000000         0x00001000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccCjfIpE.o
+LOAD /tmp/ccSnhuUW.o
+
+.text           0x00000000      0x31c
+ *(.text.init)
+ .text.init     0x00000000       0x2c /tmp/ccCjfIpE.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text          0x0000002c        0x0 /tmp/ccCjfIpE.o
+ .text          0x0000002c       0x44 /tmp/ccSnhuUW.o
+ .text.startup  0x00000070      0x2ac /tmp/ccSnhuUW.o
+                0x00000070                main
+
+.rela.dyn       0x0000031c        0x0
+ .rela.text.init
+                0x0000031c        0x0 /tmp/ccCjfIpE.o
+
+.rodata
+ *(.rodata .rodata.*)
+ *(.srodata .srodata.*)
+
+.data           0x0000031c        0x0
+ *(.data .data.*)
+ .data          0x0000031c        0x0 /tmp/ccCjfIpE.o
+ .data          0x0000031c        0x0 /tmp/ccSnhuUW.o
+ *(.sdata .sdata.*)
+
+.bss            0x0000031c      0x104
+                0x0000031c                        __bss_start = .
+ *(.bss .bss.*)
+ .bss           0x0000031c        0x0 /tmp/ccCjfIpE.o
+ .bss           0x0000031c      0x104 /tmp/ccSnhuUW.o
+ *(.sbss .sbss.*)
+ *(COMMON)
+                0x00000420                        . = ALIGN (0x4)
+                0x00000420                        __bss_end = .
+                0x00001000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+
+/DISCARD/
+ *(.comment)
+ *(.note.*)
+ *(.riscv.attributes)
+OUTPUT(build/cpi.elf elf32-littleriscv)
